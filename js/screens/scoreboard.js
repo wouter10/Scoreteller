@@ -82,7 +82,8 @@ function renderScoreboard({ app, prevScores }) {
   screen.appendChild(el('div', { class: 'zone-label' }, 'Tussenstand'));
 
   // ── Player card grid ──────────────────────────────────────────────────────
-  const grid = el('div', { class: 'player-grid' });
+  const gridClass = 'player-grid' + (sortedPlayers.length >= 5 ? ' player-grid--compact' : '');
+  const grid = el('div', { class: gridClass });
   const pendingEls = {};
 
   sortedPlayers.forEach(({ player, score }, i) => {
