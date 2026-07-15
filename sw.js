@@ -1,4 +1,4 @@
-const CACHE = 'scoreteller-v1';
+const CACHE = 'scoreteller-v2';
 const ASSETS = [
   '/',
   '/index.html',
@@ -16,6 +16,7 @@ const ASSETS = [
   '/js/screens/scoreboard.js',
   '/js/screens/end.js',
   '/js/screens/stats.js',
+  '/js/screens/games.js',
 ];
 
 self.addEventListener('install', event => {
@@ -37,13 +38,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
+    fetch(event.request)
+      .then(response => {
         const clone = response.clone();
         caches.open(CACHE).then(cache => cache.put(event.request, clone));
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
