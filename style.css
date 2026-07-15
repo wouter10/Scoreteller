@@ -93,6 +93,10 @@ h2 { font-size: 1.4rem; font-weight: 700; }
 h3 { font-size: 1.1rem; font-weight: 600; }
 
 /* ── Buttons ───────────────────────────────────────────────────────────────── */
+button {
+  touch-action: manipulation;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -148,7 +152,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0 6px;
+  padding: 8px 0 4px;
 }
 
 .screen-title {
@@ -278,7 +282,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 
 .home-header {
   text-align: center;
-  padding: 12px 0 10px;
+  padding: 8px 0 6px;
 }
 
 .home-logo {
@@ -303,7 +307,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   border-color: var(--accent);
 }
 
@@ -325,7 +329,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 .stats-bar {
   display: flex;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .stat-chip {
@@ -355,7 +359,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .notice-card {
@@ -379,7 +383,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
   background: rgba(255,255,255,0.16);
   border: 1px solid rgba(255,255,255,0.28);
   border-radius: var(--radius);
-  padding: 20px 12px;
+  padding: 14px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1424,8 +1428,13 @@ input[type=number] { -moz-appearance: textfield; }
 .player-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 8px 0;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.player-grid--compact {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .player-card-felt {
@@ -1433,8 +1442,8 @@ input[type=number] { -moz-appearance: textfield; }
   border-radius: 10px;
   box-shadow: var(--card-shadow);
   position: relative;
-  padding: 10px 10px 38px;
-  min-height: 140px;
+  padding: 8px 10px 30px;
+  min-height: 116px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1603,8 +1612,8 @@ input[type=number] { -moz-appearance: textfield; }
   gap: 10px;
   position: sticky;
   bottom: 0;
-  margin-top: 10px;
-  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  margin-top: 6px;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
   background: linear-gradient(to bottom, transparent 0%, var(--felt) 35%);
   z-index: 10;
 }
@@ -1650,7 +1659,7 @@ input[type=number] { -moz-appearance: textfield; }
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: rgba(255,255,255,0.35);
-  margin: 6px 0 4px;
+  margin: 4px 0 2px;
 }
 
 /* ── Scheidingslijn tussen Zone 1 en Zone 2 ────────────────────────────────── */
@@ -1658,7 +1667,7 @@ input[type=number] { -moz-appearance: textfield; }
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 8px 0 6px;
+  margin: 6px 0 4px;
 }
 
 .round-divider::before,
@@ -1679,10 +1688,10 @@ input[type=number] { -moz-appearance: textfield; }
 .score-input-zone {
   background: rgba(0,0,0,0.12);
   border-radius: 12px;
-  padding: 8px 10px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 /* ── Pill-control per speler ───────────────────────────────────────────────── */
@@ -1754,8 +1763,8 @@ input[type=number] { -moz-appearance: textfield; }
 /* ── Home card stage animation ─────────────────────────────────────────────── */
 .card-stage {
   position: relative;
-  height: 90px;
-  margin: 0 auto 12px;
+  height: 76px;
+  margin: 0 auto 8px;
   width: 200px;
   transform: scale(0.72);
   transform-origin: top center;
