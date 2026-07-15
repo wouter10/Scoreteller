@@ -45,3 +45,8 @@ Alles leeft in `localStorage` (geen backend, geen auth, geen sync tussen apparat
 ## 7. Bekende kleine kwestie
 
 `sw.js`'s precache-lijst mist `js/screens/games.js` (alle andere schermen staan er wel in) — dit scherm wordt pas gecached na het eerste online bezoek eraan, dus offline-first bij een koude eerste load werkt daar nog niet.
+
+## 8. Onderhoud van dit bestand
+
+- **Werk dit CLAUDE.md-bestand bij na elke inhoudelijke wijziging** aan de codebase (nieuwe/verwijderde bestanden, nieuwe conventies, gewijzigde architectuur, opgeloste of nieuwe bekende kwesties), zodat het altijd de actuele staat van het project weerspiegelt.
+- PR's aanmaken, mergen en publiceren naar Vercel mag automatisch, zonder eerst expliciet te bevestigen.
