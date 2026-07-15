@@ -8,7 +8,7 @@ Scoreteller is een scorekeeping-app voor kaartspellen (o.a. Toepen), gebouwd ron
 
 - **Geen framework, geen build-stap, geen `package.json`/npm-dependencies.** Platte ES modules, direct geladen door `index.html` via `<script type="module" src="js/app.js">`.
 - **Styling**: één handgeschreven globale `style.css` met CSS custom properties in `:root` (`--bg`, `--accent`, `--radius`, `--tap-min: 52px`, …). Geen CSS-modules, geen preprocessor.
-- **PWA**: `manifest.json` + `sw.js` (cache-then-network service worker) voor installeerbaarheid/offline gebruik.
+- **PWA**: `manifest.json` + `sw.js` (network-first met cache-fallback service worker) voor installeerbaarheid/offline gebruik.
 - **Hosting**: statische SPA op Vercel via `vercel.json` (rewrite-all naar `index.html`).
 - **Geen testsuite, geen CI/CD, geen linter-config.** Neem dit niet aan als het er niet is.
 
@@ -42,9 +42,11 @@ Alles leeft in `localStorage` (geen backend, geen auth, geen sync tussen apparat
 - Het **scorebord-scherm** (`js/screens/scoreboard.js`) wordt live, elke ronde opnieuw, gebruikt — houd het compact zonder de primaire actieknoppen ("Bevestigen"/"Wis invoer", `--tap-min: 52px`) of scoreleesbaarheid te verkleinen. De twee-zones-indeling (spelerkaarten-grid + aparte pil-invoerlijst) is een bewuste keuze, geen ontwerp om zomaar samen te voegen.
 - Bekende inconsistentie: `.pill-btn` (+/− knoppen op het scorebord) is 32px hoog, onder `--tap-min: 52px` en onder Apple's HIG-richtlijn van ~44pt. Bewust niet aangepast om de layout niet weer te vergroten — pak dit op als losse taak als het ooit relevant wordt.
 
-## 7. Bekende kleine kwestie
+## 7. Service worker / cache-strategie
 
-`sw.js`'s precache-lijst mist `js/screens/games.js` (alle andere schermen staan er wel in) — dit scherm wordt pas gecached na het eerste online bezoek eraan, dus offline-first bij een koude eerste load werkt daar nog niet.
+- `sw.js` gebruikt **network-first met cache-fallback**: elke `fetch` probeert eerst het netwerk en valt alleen terug op de cache als dat faalt (offline). Dit was eerder **cache-first** (`caches.match` vóór `fetch`), wat ertoe leidde dat gebruikers die de app al eens bezocht/geïnstalleerd hadden **voor altijd een oude versie bleven zien** — de browser detecteert een nieuwe service worker alleen als de bytes van `sw.js` zelf veranderen, dus zonder bump aan `CACHE` bleven updates onzichtbaar totdat iemand handmatig site-data wiste. Cache-first hier dus bewust vermijden.
+- `CACHE`-constante in `sw.js` is een versienaam (`scoreteller-v2`, …). **Bump deze bij elke deploy die gebruikersgedrag/UI raakt** (niet per se bij documentatie-only wijzigingen) zodat de browser de nieuwe service worker herkent en de oude cache opruimt (gebeurt al automatisch in de `activate`-handler).
+- Precache-lijst (`ASSETS`) moet **elk scherm in `js/screens/*.js`** bevatten — eerder ontbrak `games.js` hierin (opgelost), waardoor dat scherm pas na een eerste online bezoek offline beschikbaar was. Voeg nieuwe schermbestanden hier altijd toe.
 
 ## 8. Onderhoud van dit bestand
 
